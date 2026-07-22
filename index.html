@@ -1,0 +1,1303 @@
+<!doctype html>
+<html lang="pt-BR" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#080b14" />
+    <meta name="description" content="Dois meses de Henrique e Bella." />
+    <title>Para a minha Bella 🤍</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <style>
+      :root {
+        --night: #080b14;
+        --night-soft: #101522;
+        --wine: #5a1025;
+        --rose: #7a1832;
+        --cream: #f7efe5;
+        --beige: #e8d5bf;
+        --green: #173c2c;
+        --ink: #171315;
+        --gold: #b8924f;
+        --white: #fffaf6;
+        --serif: Georgia, "Times New Roman", serif;
+        --sans:
+          Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+        --shadow: 0 24px 70px rgba(31, 17, 18, 0.16);
+        --ease: cubic-bezier(0.22, 0.8, 0.3, 1);
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        background: var(--night);
+      }
+      body {
+        margin: 0;
+        min-width: 280px;
+        overflow-x: hidden;
+        color: var(--ink);
+        background: var(--cream);
+        font-family: var(--sans);
+        line-height: 1.65;
+      }
+      body.locked {
+        overflow: hidden;
+      }
+      button {
+        font: inherit;
+      }
+      button,
+      a {
+        -webkit-tap-highlight-color: transparent;
+      }
+      button:focus-visible,
+      [tabindex]:focus-visible {
+        outline: 3px solid var(--gold);
+        outline-offset: 5px;
+      }
+      .eyebrow {
+        margin: 0 0 0.7rem;
+        color: var(--wine);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--serif);
+        font-weight: 400;
+        line-height: 1.12;
+      }
+      h2 {
+        font-size: clamp(2.15rem, 10vw, 4.8rem);
+      }
+      .shell {
+        width: min(100% - 2rem, 68rem);
+        margin-inline: auto;
+      }
+      .section {
+        position: relative;
+        padding: clamp(5.5rem, 16vw, 10rem) 0;
+      }
+      .reveal {
+        opacity: 0;
+        transform: translateY(1.5rem);
+        transition:
+          opacity 0.9s var(--ease),
+          transform 0.9s var(--ease);
+      }
+      .reveal.visible,
+      .no-js .reveal {
+        opacity: 1;
+        transform: none;
+      }
+      .btn {
+        min-height: 3.25rem;
+        border: 1px solid transparent;
+        border-radius: 999px;
+        padding: 0.8rem 1.45rem;
+        cursor: pointer;
+        font-weight: 700;
+        transition:
+          transform 0.25s,
+          background 0.25s,
+          box-shadow 0.25s;
+      }
+      .btn:hover {
+        transform: translateY(-2px);
+      }
+      .btn:disabled {
+        cursor: default;
+        opacity: 0.7;
+        transform: none;
+      }
+      .btn-light {
+        color: var(--night);
+        background: var(--cream);
+        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+      }
+      .btn-wine {
+        color: var(--white);
+        background: var(--wine);
+        box-shadow: 0 12px 30px rgba(90, 16, 37, 0.22);
+      }
+
+      /* Abertura */
+      .intro {
+        position: relative;
+        z-index: 20;
+        display: grid;
+        min-height: 100svh;
+        place-items: center;
+        overflow: hidden;
+        padding: max(2rem, env(safe-area-inset-top)) 1.25rem
+          max(2rem, env(safe-area-inset-bottom));
+        color: var(--cream);
+        text-align: center;
+        background: radial-gradient(
+          circle at 50% 35%,
+          #18213a 0,
+          var(--night) 52%,
+          #05070c 100%
+        );
+      }
+      .intro::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: radial-gradient(
+          circle,
+          transparent 42%,
+          rgba(0, 0, 0, 0.36)
+        );
+      }
+      .intro-content {
+        position: relative;
+        z-index: 2;
+        width: min(100%, 35rem);
+      }
+      .intro h1 {
+        margin-bottom: 1.2rem;
+        font-size: clamp(2.6rem, 12vw, 5.5rem);
+      }
+      .intro-copy {
+        margin-inline: auto;
+        max-width: 30rem;
+        color: rgba(247, 239, 229, 0.78);
+        font-size: clamp(1rem, 4vw, 1.18rem);
+      }
+      .intro-whisper {
+        margin: 2rem 0 0.85rem;
+        color: rgba(247, 239, 229, 0.52);
+        font-family: var(--serif);
+        font-style: italic;
+      }
+      .curtain {
+        position: fixed;
+        z-index: 19;
+        top: 0;
+        bottom: 0;
+        width: 50.5%;
+        pointer-events: none;
+        background: linear-gradient(90deg, #05070c, #0c1120);
+        transform: translateX(0);
+        transition: transform 1.4s var(--ease);
+      }
+      .curtain.left {
+        left: 0;
+      }
+      .curtain.right {
+        right: 0;
+        background: linear-gradient(-90deg, #05070c, #0c1120);
+      }
+      body.opened .curtain.left {
+        transform: translateX(-102%);
+      }
+      body.opened .curtain.right {
+        transform: translateX(102%);
+      }
+      body.opened .intro {
+        animation: intro-away 1.25s 0.25s var(--ease) both;
+      }
+      @keyframes intro-away {
+        to {
+          opacity: 0;
+          visibility: hidden;
+          transform: scale(1.035);
+        }
+      }
+      .petals {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        overflow: hidden;
+        pointer-events: none;
+      }
+      .petal {
+        position: absolute;
+        top: -8%;
+        width: 0.75rem;
+        height: 1rem;
+        border-radius: 80% 10% 70% 20%;
+        background: #77203a;
+        opacity: 0.48;
+        animation: fall var(--fall, 11s) linear infinite;
+        animation-delay: var(--delay);
+      }
+      @keyframes fall {
+        to {
+          transform: translate3d(var(--drift, 2rem), 115svh, 0) rotate(520deg);
+        }
+      }
+
+      .sound {
+        position: fixed;
+        z-index: 15;
+        right: max(0.85rem, env(safe-area-inset-right));
+        top: max(0.85rem, env(safe-area-inset-top));
+        display: none;
+        align-items: center;
+        gap: 0.45rem;
+        min-height: 2.75rem;
+        border: 1px solid rgba(247, 239, 229, 0.3);
+        border-radius: 999px;
+        padding: 0.5rem 0.8rem;
+        color: var(--cream);
+        background: rgba(8, 11, 20, 0.78);
+        backdrop-filter: blur(9px);
+        cursor: pointer;
+      }
+      body.opened .sound {
+        display: flex;
+      }
+      .sound small {
+        font-size: 0.68rem;
+      }
+
+      /* Flores */
+      main {
+        background: linear-gradient(#efe0ce 0, var(--cream) 12rem);
+      }
+      .flowers {
+        min-height: 100svh;
+        text-align: center;
+      }
+      .flowers-copy {
+        width: min(100%, 43rem);
+        margin-inline: auto;
+      }
+      .flowers-copy h2 {
+        margin-bottom: 1rem;
+        color: var(--wine);
+      }
+      .flowers-copy > p:not(.eyebrow) {
+        color: #5f5050;
+      }
+      .tap-note {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-top: 0.7rem;
+        color: var(--wine) !important;
+        font-size: 0.82rem;
+        font-weight: 750;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .bouquet-wrap {
+        position: relative;
+        width: min(100%, 39rem);
+        margin: 1.2rem auto 0;
+      }
+      .bouquet {
+        display: block;
+        width: 100%;
+        height: auto;
+        overflow: visible;
+        filter: drop-shadow(0 18px 22px rgba(40, 29, 24, 0.12));
+      }
+      .stem {
+        fill: none;
+        stroke: var(--green);
+        stroke-width: 5;
+        stroke-linecap: round;
+      }
+      .twig {
+        fill: none;
+        stroke: #315b43;
+        stroke-width: 2.4;
+        stroke-linecap: round;
+      }
+      .leaf {
+        fill: #214d37;
+        stroke: #173c2c;
+        stroke-width: 1.5;
+      }
+      .leaf-line {
+        fill: none;
+        stroke: #769077;
+        stroke-width: 1;
+        opacity: 0.65;
+      }
+      .baby {
+        fill: #fffdf8;
+        stroke: #ddcfc2;
+        stroke-width: 1;
+      }
+      .rose-btn {
+        cursor: pointer;
+        transform-box: fill-box;
+        transform-origin: center;
+        transition:
+          transform 0.45s var(--ease),
+          filter 0.45s;
+      }
+      .rose-btn:hover,
+      .rose-btn:focus {
+        transform: scale(1.045);
+        filter: drop-shadow(0 0 12px rgba(122, 24, 50, 0.35));
+        outline: none;
+      }
+      .rose-btn.open {
+        transform: scale(1.055);
+        filter: drop-shadow(0 0 15px rgba(184, 146, 79, 0.5));
+      }
+      .rose-btn.open .rose-ring {
+        opacity: 1;
+      }
+      .rose-ring {
+        fill: none;
+        stroke: var(--gold);
+        stroke-width: 2;
+        stroke-dasharray: 4 8;
+        opacity: 0;
+      }
+      .rose-outer {
+        fill: #681329;
+      }
+      .rose-mid {
+        fill: #8d2340;
+      }
+      .rose-light {
+        fill: #a73b55;
+      }
+      .rose-deep {
+        fill: #4d0c1e;
+      }
+      .rose-petal-fall {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .rose-btn.open .rose-petal-fall {
+        animation: petal-pop 1.4s var(--ease);
+      }
+      @keyframes petal-pop {
+        0% {
+          opacity: 0;
+          transform: translateY(0) rotate(0);
+        }
+        20% {
+          opacity: 0.9;
+        }
+        100% {
+          opacity: 0;
+          transform: translate(10px, 75px) rotate(130deg);
+        }
+      }
+      .rose-cards {
+        position: relative;
+        min-height: 12rem;
+        width: min(100%, 33rem);
+        margin: -1rem auto 0;
+      }
+      .rose-card {
+        position: absolute;
+        inset: 0;
+        visibility: hidden;
+        opacity: 0;
+        transform: translateY(0.8rem);
+        border: 1px solid rgba(184, 146, 79, 0.3);
+        border-radius: 1.1rem;
+        padding: 1.4rem;
+        background: rgba(255, 250, 246, 0.78);
+        box-shadow: var(--shadow);
+        transition: 0.5s var(--ease);
+      }
+      .rose-card.show {
+        visibility: visible;
+        opacity: 1;
+        transform: none;
+      }
+      .rose-card h3 {
+        margin-bottom: 0.55rem;
+        color: var(--wine);
+        font-size: 1.7rem;
+      }
+      .continue-wrap {
+        display: grid;
+        min-height: 4rem;
+        place-items: center;
+      }
+      #continueBtn {
+        visibility: hidden;
+        opacity: 0;
+        transform: translateY(0.7rem);
+        transition: 0.5s var(--ease);
+      }
+      #continueBtn.ready {
+        visibility: visible;
+        opacity: 1;
+        transform: none;
+      }
+      .no-js #continueBtn {
+        visibility: visible;
+        opacity: 1;
+      }
+
+      /* Foto */
+      .photo-section {
+        text-align: center;
+      }
+      .photo-frame {
+        width: min(100%, 30rem);
+        margin: 0 auto;
+        padding: clamp(0.7rem, 3vw, 1rem) clamp(0.7rem, 3vw, 1rem) 2.6rem;
+        background: #fffdf9;
+        box-shadow: var(--shadow);
+        transform: rotate(-0.6deg);
+      }
+      .photo-media {
+        position: relative;
+        display: grid;
+        aspect-ratio: 4 / 5;
+        overflow: hidden;
+        place-items: center;
+        background: linear-gradient(145deg, #e8d5bf, #f5eadf);
+      }
+      .photo-media img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0;
+      }
+      .photo-media.loaded img {
+        opacity: 1;
+      }
+      .photo-media.missing img {
+        display: none;
+      }
+      .placeholder {
+        display: none;
+        max-width: 15rem;
+        padding: 1rem;
+        color: #806f69;
+        font-family: var(--serif);
+      }
+      .photo-media.missing .placeholder {
+        display: block;
+      }
+      .photo-caption {
+        margin: 1.8rem 0 0;
+        font-family: var(--serif);
+        font-size: clamp(1.2rem, 5vw, 1.6rem);
+      }
+
+      /* Envelope e carta */
+      .letter-section {
+        text-align: center;
+      }
+      .letter-section h2 {
+        max-width: 48rem;
+        margin-inline: auto;
+        color: var(--wine);
+        font-size: clamp(2.1rem, 9vw, 4rem);
+      }
+      .envelope-button {
+        position: relative;
+        display: block;
+        width: min(82vw, 22rem);
+        aspect-ratio: 1.55;
+        margin: 3rem auto 4rem;
+        border: 0;
+        padding: 0;
+        background: none;
+        cursor: pointer;
+        perspective: 900px;
+      }
+      .envelope-back,
+      .envelope-front,
+      .envelope-flap {
+        position: absolute;
+        inset: 0;
+      }
+      .envelope-back {
+        border-radius: 0.35rem;
+        background: #d6b792;
+        box-shadow: var(--shadow);
+      }
+      .envelope-front {
+        z-index: 3;
+        overflow: hidden;
+        border-radius: 0 0 0.35rem 0.35rem;
+      }
+      .envelope-front::before,
+      .envelope-front::after {
+        content: "";
+        position: absolute;
+        bottom: -1px;
+        width: 70%;
+        height: 100%;
+        background: #e4c8a6;
+      }
+      .envelope-front::before {
+        left: 0;
+        clip-path: polygon(0 0, 100% 100%, 0 100%);
+      }
+      .envelope-front::after {
+        right: 0;
+        clip-path: polygon(100% 0, 0 100%, 100% 100%);
+      }
+      .envelope-flap {
+        z-index: 4;
+        transform-origin: top;
+        clip-path: polygon(0 0, 100% 0, 50% 72%);
+        background: #edd5b8;
+        transition:
+          transform 0.8s var(--ease),
+          z-index 0s 0.4s;
+      }
+      .seal {
+        position: absolute;
+        z-index: 5;
+        top: 47%;
+        left: 50%;
+        display: grid;
+        width: 3.1rem;
+        aspect-ratio: 1;
+        place-items: center;
+        border-radius: 50%;
+        color: #eadaca;
+        background: var(--wine);
+        transform: translate(-50%, -50%);
+        transition: opacity 0.3s;
+      }
+      .paper-peek {
+        position: absolute;
+        z-index: 2;
+        left: 7%;
+        bottom: 4%;
+        width: 86%;
+        height: 88%;
+        border-radius: 0.2rem;
+        background: var(--cream);
+        transition: transform 1s 0.35s var(--ease);
+      }
+      .envelope-button.open .envelope-flap {
+        z-index: 1;
+        transform: rotateX(180deg);
+      }
+      .envelope-button.open .seal {
+        opacity: 0;
+      }
+      .envelope-button.open .paper-peek {
+        transform: translateY(-52%);
+      }
+      .letter {
+        display: none;
+        width: min(100%, 43rem);
+        margin: 0 auto;
+        padding: clamp(1.5rem, 7vw, 4rem);
+        text-align: left;
+        background: #fffaf2;
+        box-shadow: var(--shadow);
+        border-top: 3px solid var(--gold);
+      }
+      .letter.open {
+        display: block;
+        animation: letter-in 1s var(--ease) both;
+      }
+      @keyframes letter-in {
+        from {
+          opacity: 0;
+          transform: translateY(2rem);
+        }
+      }
+      .letter p {
+        margin-bottom: 1.25em;
+      }
+      .letter .highlight {
+        margin-block: 1.6rem;
+        color: var(--wine);
+        font-family: var(--serif);
+        font-size: clamp(1.45rem, 6vw, 2rem);
+        line-height: 1.3;
+      }
+      .signature {
+        font-family: var(--serif);
+        font-size: 1.2rem;
+      }
+
+      /* Pausa e final */
+      .pause {
+        display: grid;
+        min-height: 90svh;
+        place-items: center;
+        text-align: center;
+      }
+      .pause h2 {
+        margin-bottom: 1rem;
+        color: var(--wine);
+        font-size: clamp(2.35rem, 10vw, 4.8rem);
+      }
+      .pause-love {
+        margin-bottom: 4rem;
+        color: #665557;
+        font-family: var(--serif);
+        font-size: 1.2rem;
+      }
+      .finale {
+        position: fixed;
+        z-index: 40;
+        inset: 0;
+        display: none;
+        overflow-y: auto;
+        color: var(--cream);
+        background: radial-gradient(
+          circle at 50% 34%,
+          #192037,
+          var(--night) 58%
+        );
+        opacity: 0;
+        transition: opacity 1.7s var(--ease);
+      }
+      .finale.active {
+        display: grid;
+        opacity: 1;
+      }
+      .finale-inner {
+        display: grid;
+        width: min(100% - 2rem, 52rem);
+        min-height: 100svh;
+        margin: auto;
+        padding: max(2rem, env(safe-area-inset-top)) 0
+          max(2rem, env(safe-area-inset-bottom));
+        place-items: center;
+        text-align: center;
+      }
+      .final-flowers {
+        width: min(68vw, 18rem);
+        margin: 0 auto -1rem;
+        opacity: 0;
+        transform: translateY(1rem);
+        transition: 1.2s var(--ease);
+      }
+      .final-flowers .bouquet {
+        pointer-events: none;
+      }
+      .finale.step-flowers .final-flowers {
+        opacity: 0.92;
+        transform: none;
+      }
+      .final-line {
+        display: none;
+        margin: 0.9rem auto;
+        max-width: 40rem;
+        font-family: var(--serif);
+        font-size: clamp(1.35rem, 6vw, 2.25rem);
+      }
+      .final-line.show {
+        display: block;
+        animation: line-in 1.3s var(--ease) both;
+      }
+      .final-line.look {
+        font-size: clamp(3.1rem, 15vw, 7rem);
+        line-height: 1;
+      }
+      @keyframes line-in {
+        from {
+          opacity: 0;
+          transform: translateY(1rem);
+        }
+      }
+      .heart {
+        display: none;
+        margin: 1.6rem auto;
+        font-size: 1.35rem;
+      }
+      .heart.show {
+        display: block;
+        animation: pulse 1.5s ease-in-out infinite;
+      }
+      @keyframes pulse {
+        50% {
+          transform: scale(1.25);
+          opacity: 0.65;
+        }
+      }
+      .final-gift {
+        font-size: clamp(1rem, 4.5vw, 1.25rem);
+        color: rgba(247, 239, 229, 0.76);
+      }
+      footer {
+        padding: 3rem 1rem 4rem;
+        color: #766669;
+        text-align: center;
+        font-size: 0.78rem;
+      }
+      footer p {
+        margin: 0.2rem;
+      }
+      footer .code-love {
+        color: var(--wine);
+        font-family: monospace;
+      }
+
+      @media (max-width: 360px) {
+        .shell {
+          width: min(100% - 1.25rem, 68rem);
+        }
+        .section {
+          padding-block: 4.5rem;
+        }
+        .rose-cards {
+          min-height: 14rem;
+        }
+        .letter {
+          padding: 1.35rem;
+        }
+      }
+      @media (min-width: 780px) {
+        .bouquet-wrap {
+          margin-top: 2rem;
+        }
+        .photo-frame {
+          transform: rotate(-1deg);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+        .petals {
+          display: none;
+        }
+        .reveal {
+          opacity: 1;
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+  <body class="locked">
+    <noscript
+      ><style>
+        body {
+          overflow: auto;
+        }
+        .intro {
+          position: relative;
+        }
+        .sound {
+          display: none !important;
+        }
+      </style></noscript
+    >
+    <div class="curtain left" aria-hidden="true"></div>
+    <div class="curtain right" aria-hidden="true"></div>
+    <header class="intro" id="intro">
+      <div class="petals" aria-hidden="true">
+        <i
+          class="petal"
+          style="left: 12%; --delay: -2s; --fall: 12s; --drift: 3rem"
+        ></i
+        ><i
+          class="petal"
+          style="left: 34%; --delay: -7s; --fall: 15s; --drift: -2rem"
+        ></i>
+        <i
+          class="petal"
+          style="left: 66%; --delay: -4s; --fall: 13s; --drift: 2rem"
+        ></i
+        ><i
+          class="petal"
+          style="left: 87%; --delay: -9s; --fall: 16s; --drift: -3rem"
+        ></i>
+      </div>
+      <div class="intro-content">
+        <p class="eyebrow" style="color: #b8924f">23 · 07 · 2026</p>
+        <h1>Para a minha Bella 🤍</h1>
+        <p class="intro-copy">
+          Uma pequena coisa feita por mim para comemorar dois meses de nós.
+        </p>
+        <p class="intro-whisper">Abra com calma.</p>
+        <button class="btn btn-light" id="openGift" type="button">
+          Abrir meu presente
+        </button>
+      </div>
+    </header>
+
+    <audio id="music" preload="none" loop>
+      <source src="assets/musica.mp3" type="audio/mpeg" />
+    </audio>
+    <button
+      class="sound"
+      id="soundButton"
+      type="button"
+      aria-pressed="false"
+      aria-label="Tocar música opcional"
+    >
+      <span aria-hidden="true">♪</span><small>Música opcional</small>
+    </button>
+
+    <main id="content">
+      <section class="section flowers" id="rosesSection">
+        <div class="shell">
+          <div class="flowers-copy reveal">
+            <p class="eyebrow">Nosso pequeno símbolo</p>
+            <h2>Duas rosas. Dois meses.</h2>
+            <p class="tap-note">
+              <span aria-hidden="true">↟</span> Toque em cada rosa.
+            </p>
+          </div>
+          <div class="bouquet-wrap reveal">
+            <svg
+              class="bouquet"
+              viewBox="0 0 600 690"
+              role="img"
+              aria-labelledby="bouquetTitle bouquetDesc"
+            >
+              <title id="bouquetTitle">Duas rosas interativas</title>
+              <desc id="bouquetDesc">
+                Duas rosas vermelhas, uma à esquerda e outra à direita, com
+                caules curvos, folhas e pequenas flores brancas.
+              </desc>
+              <!-- galhos de gipsofila: abertos como no mapa do tldraw -->
+              <g aria-hidden="true">
+                <path
+                  class="twig"
+                  d="M294 595 Q212 493 140 370 M211 487 Q144 453 91 399 M180 451 Q134 385 123 320 M145 397 Q94 363 62 304"
+                />
+                <path
+                  class="twig"
+                  d="M307 594 Q388 493 451 364 M391 488 Q458 452 510 394 M425 431 Q472 357 482 296 M453 363 Q509 333 540 275"
+                />
+                <g class="baby">
+                  <circle cx="62" cy="301" r="7" />
+                  <circle cx="91" cy="398" r="6" />
+                  <circle cx="122" cy="318" r="7" />
+                  <circle cx="141" cy="370" r="5" />
+                  <circle cx="178" cy="448" r="7" />
+                  <circle cx="116" cy="428" r="4" />
+                  <circle cx="540" cy="273" r="7" />
+                  <circle cx="511" cy="393" r="6" />
+                  <circle cx="482" cy="294" r="7" />
+                  <circle cx="451" cy="363" r="5" />
+                  <circle cx="425" cy="429" r="7" />
+                  <circle cx="487" cy="424" r="4" />
+                </g>
+                <path class="stem" d="M288 642 Q245 482 205 248" />
+                <path class="stem" d="M310 642 Q352 464 401 175" />
+                <g>
+                  <path
+                    class="leaf"
+                    d="M260 523 Q201 483 188 426 Q251 444 271 500Z"
+                  />
+                  <path class="leaf-line" d="M199 440 Q237 471 267 511" />
+                  <path
+                    class="leaf"
+                    d="M326 515 Q383 466 404 411 Q342 429 317 490Z"
+                  />
+                  <path class="leaf-line" d="M395 425 Q356 466 320 504" />
+                  <path
+                    class="leaf"
+                    d="M238 433 Q188 405 176 360 Q229 372 249 413Z"
+                  />
+                  <path class="leaf-line" d="M184 372 Q218 395 244 425" />
+                  <path
+                    class="leaf"
+                    d="M355 395 Q405 363 420 318 Q366 330 344 374Z"
+                  />
+                  <path class="leaf-line" d="M411 331 Q377 354 349 386" />
+                  <path
+                    class="leaf"
+                    d="M280 582 Q235 559 218 525 Q267 531 290 564Z"
+                  />
+                  <path
+                    class="leaf"
+                    d="M312 578 Q354 548 372 513 Q325 522 303 558Z"
+                  />
+                </g>
+              </g>
+              <g
+                class="rose-btn"
+                id="rose1"
+                role="button"
+                tabindex="0"
+                aria-label="Abrir a primeira rosa"
+                aria-pressed="false"
+              >
+                <circle class="rose-ring" cx="198" cy="221" r="82" />
+                <path
+                  class="rose-outer"
+                  d="M196 281C139 278 109 240 124 194c-8-34 28-73 65-61 30-28 76-3 78 31 31 17 29 65 1 83-14 25-42 36-72 34Z"
+                />
+                <path
+                  class="rose-mid"
+                  d="M196 263c-38 3-65-24-59-55-7-25 22-50 47-42 21-23 58-5 57 21 29 12 25 48 4 60-14 11-31 16-49 16Z"
+                />
+                <path
+                  class="rose-light"
+                  d="M157 204c14-25 53-34 70-8-3 20-19 42-43 44-19-4-31-18-27-36Z"
+                />
+                <path
+                  class="rose-deep"
+                  d="M175 197c14-17 41-13 45 5-7 14-20 23-36 22-11-5-15-15-9-27Z"
+                />
+                <path
+                  class="rose-petal-fall rose-mid"
+                  d="M249 249q18 10 5 28-17-7-5-28Z"
+                />
+              </g>
+              <g
+                class="rose-btn"
+                id="rose2"
+                role="button"
+                tabindex="0"
+                aria-label="Abrir a segunda rosa"
+                aria-pressed="false"
+              >
+                <circle class="rose-ring" cx="408" cy="151" r="82" />
+                <path
+                  class="rose-outer"
+                  d="M408 212c-57 2-91-34-78-81-11-33 22-75 61-65 27-31 75-10 80 25 33 14 34 62 7 83-11 26-40 38-70 38Z"
+                />
+                <path
+                  class="rose-mid"
+                  d="M407 194c-38 4-67-21-63-52-9-24 18-52 44-46 19-25 58-9 59 17 29 9 29 45 9 59-13 13-31 20-49 22Z"
+                />
+                <path
+                  class="rose-light"
+                  d="M366 138c11-27 49-39 69-15-1 20-14 43-38 48-19-2-34-14-31-33Z"
+                />
+                <path
+                  class="rose-deep"
+                  d="M384 129c12-18 40-17 46 1-5 15-17 25-33 27-12-3-17-13-13-28Z"
+                />
+                <path
+                  class="rose-petal-fall rose-mid"
+                  d="M462 177q18 9 7 27-18-5-7-27Z"
+                />
+              </g>
+            </svg>
+          </div>
+          <div class="rose-cards" aria-live="polite">
+            <article class="rose-card" id="roseCard1">
+              <h3>A primeira rosa</h3>
+              <p>
+                Pelo primeiro mês em que tive a sorte de chamar você de minha
+                namorada.
+              </p>
+            </article>
+            <article class="rose-card" id="roseCard2">
+              <h3>A segunda rosa</h3>
+              <p>
+                Pelo nosso segundo mês e por todos os próximos que eu ainda
+                quero viver ao seu lado.
+              </p>
+            </article>
+          </div>
+          <div class="continue-wrap">
+            <button class="btn btn-wine" id="continueBtn" type="button">
+              Continuar
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section photo-section" id="photoSection">
+        <div class="shell reveal">
+          <div class="photo-frame">
+            <div class="photo-media" id="photoMedia">
+              <img
+                id="couplePhoto"
+                src="assets/foto-casal.webp"
+                alt="Henrique e Isabella juntos"
+              />
+              <p class="placeholder">Nossa foto vai morar aqui. 🤍</p>
+            </div>
+          </div>
+          <p class="photo-caption">
+            Dois meses de nós. O começo de muito mais.
+          </p>
+        </div>
+      </section>
+
+      <section class="section letter-section" id="letterSection">
+        <div class="shell">
+          <div class="reveal">
+            <p class="eyebrow">Uma carta para você</p>
+            <h2>Tem uma coisa que eu queria te dizer.</h2>
+          </div>
+          <button
+            class="envelope-button reveal"
+            id="envelope"
+            type="button"
+            aria-expanded="false"
+            aria-controls="loveLetter"
+            aria-label="Abrir a carta"
+          >
+            <span class="envelope-back"></span><span class="paper-peek"></span
+            ><span class="envelope-flap"></span
+            ><span class="envelope-front"></span
+            ><span class="seal" aria-hidden="true">♥</span>
+          </button>
+          <!-- CARTA: edite o texto entre o início e o fim deste article. -->
+          <article class="letter" id="loveLetter" aria-hidden="true">
+            <p>Isabella,</p>
+            <p>Hoje nós completamos dois meses.</p>
+            <p>
+              Pode parecer pouco no calendário, mas foi tempo suficiente para
+              você se tornar uma das pessoas mais importantes da minha vida.
+            </p>
+            <p>
+              Essas duas rosas representam os dois meses em que estivemos juntos
+              e escolhemos amar um ao outro. Uma por tudo o que já vivemos e
+              outra por tudo o que ainda quero viver ao seu lado.
+            </p>
+            <p>
+              Obrigado por dividir seus dias, suas risadas, seu carinho e até
+              seus momentos de silêncio comigo. Estar com você faz as coisas
+              mais simples se tornarem especiais.
+            </p>
+            <p>
+              Eu ainda quero aprender, crescer, melhorar e construir muitas
+              lembranças ao seu lado. A nossa história está apenas começando, e
+              eu sou muito feliz por esse começo ser com você.
+            </p>
+            <p class="highlight">Eu escolheria você novamente.</p>
+            <p class="highlight">Eu te amo de corpo e alma.</p>
+            <p class="signature">Com amor,<br />Henrique.</p>
+          </article>
+          <!-- FIM DA CARTA -->
+        </div>
+      </section>
+
+      <section class="section pause" id="pauseSection">
+        <div class="shell reveal">
+          <h2>Feliz dois meses de nós, minha princesa.</h2>
+          <p class="pause-love">Eu te amo, Isabella. 🤍</p>
+          <button class="btn btn-wine" id="finalButton" type="button">
+            Ainda não acabou…
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Feito por Henrique, exclusivamente para a minha Bella.</p>
+      <p>23 de julho de 2026.</p>
+      <p class="code-love">&lt;/com amor&gt;</p>
+    </footer>
+
+    <section
+      class="finale"
+      id="finale"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Surpresa final"
+      aria-hidden="true"
+      tabindex="-1"
+    >
+      <div class="finale-inner">
+        <div class="final-flowers" aria-hidden="true"></div>
+        <div aria-live="polite">
+          <p class="final-line" data-step="1">
+            Essas duas rosas representam os nossos dois meses.
+          </p>
+          <p class="final-line" data-step="2">
+            Mas algumas coisas não foram feitas para existir apenas dentro de
+            uma tela.
+          </p>
+          <p class="final-line look" data-step="3">Agora olha para mim.</p>
+          <div class="heart" aria-hidden="true">🤍</div>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      document.documentElement.classList.replace("no-js", "js");
+      const reducedMotion = matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+      const $ = (selector, scope = document) => scope.querySelector(selector);
+      const wait = (ms) =>
+        new Promise((resolve) => setTimeout(resolve, reducedMotion ? 20 : ms));
+
+      // A surpresa reutiliza exatamente a mesma ilustração, apenas em escala menor.
+      const finalBouquet = $(".bouquet").cloneNode(true);
+      ["role", "aria-labelledby"].forEach((attribute) =>
+        finalBouquet.removeAttribute(attribute),
+      );
+      finalBouquet
+        .querySelectorAll("[id]")
+        .forEach((element) => element.removeAttribute("id"));
+      finalBouquet.querySelectorAll(".rose-btn").forEach((rose) => {
+        rose.classList.remove("rose-btn");
+        ["role", "tabindex", "aria-label", "aria-pressed"].forEach(
+          (attribute) => rose.removeAttribute(attribute),
+        );
+      });
+      $(".final-flowers").append(finalBouquet);
+
+      // Abertura e música opcional
+      const music = $("#music");
+      const soundButton = $("#soundButton");
+      let opening = false;
+      function updateSound(playing) {
+        soundButton.setAttribute("aria-pressed", String(playing));
+        soundButton.setAttribute(
+          "aria-label",
+          `${playing ? "Pausar" : "Tocar"} música opcional`,
+        );
+        soundButton.querySelector("span").textContent = playing ? "Ⅱ" : "♪";
+      }
+      async function tryPlayMusic() {
+        try {
+          music.volume = 0.2;
+          await music.play();
+          updateSound(true);
+        } catch (_) {
+          updateSound(false);
+        }
+      }
+      $("#openGift").addEventListener("click", async () => {
+        if (opening) return;
+        opening = true;
+        $("#openGift").disabled = true;
+        tryPlayMusic();
+        document.body.classList.add("opened");
+        await wait(900);
+        document.body.classList.remove("locked");
+        $("#rosesSection").scrollIntoView({
+          behavior: reducedMotion ? "auto" : "smooth",
+        });
+      });
+      soundButton.addEventListener("click", () => {
+        if (music.paused) tryPlayMusic();
+        else {
+          music.pause();
+          updateSound(false);
+        }
+      });
+      music.addEventListener("ended", () => updateSound(false));
+      music.addEventListener("error", () => updateSound(false));
+
+      // Revelações progressivas
+      const reveals = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window && !reducedMotion) {
+        const observer = new IntersectionObserver(
+          (entries) =>
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+              }
+            }),
+          { threshold: 0.12 },
+        );
+        reveals.forEach((el) => observer.observe(el));
+      } else reveals.forEach((el) => el.classList.add("visible"));
+
+      // Duas rosas independentes
+      const openedRoses = new Set();
+      function openRose(number) {
+        const rose = $(`#rose${number}`);
+        openedRoses.add(number);
+        rose.classList.add("open");
+        rose.setAttribute("aria-pressed", "true");
+        document
+          .querySelectorAll(".rose-card")
+          .forEach((card) => card.classList.remove("show"));
+        $(`#roseCard${number}`).classList.add("show");
+        if (openedRoses.size === 2) $("#continueBtn").classList.add("ready");
+      }
+      [1, 2].forEach((number) => {
+        const rose = $(`#rose${number}`);
+        rose.addEventListener("click", () => openRose(number));
+        rose.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            openRose(number);
+          }
+        });
+      });
+      $("#continueBtn").addEventListener("click", () =>
+        $("#photoSection").scrollIntoView({
+          behavior: reducedMotion ? "auto" : "smooth",
+        }),
+      );
+
+      // Foto: placeholder sem ícone quebrado
+      const photo = $("#couplePhoto");
+      const photoMedia = $("#photoMedia");
+      photo.addEventListener("error", () => {
+        photoMedia.classList.add("missing");
+        photoMedia.classList.remove("loaded");
+      });
+      photo.addEventListener("load", () => {
+        photoMedia.classList.remove("missing");
+        photoMedia.classList.add("loaded");
+      });
+      if (photo.complete)
+        photoMedia.classList.toggle("missing", !photo.naturalWidth);
+
+      // Envelope e carta
+      let letterOpened = false;
+      $("#envelope").addEventListener("click", async () => {
+        if (letterOpened) return;
+        letterOpened = true;
+        const envelope = $("#envelope");
+        const letter = $("#loveLetter");
+        envelope.classList.add("open");
+        envelope.setAttribute("aria-expanded", "true");
+        await wait(850);
+        letter.classList.add("open");
+        letter.setAttribute("aria-hidden", "false");
+        await wait(250);
+        letter.scrollIntoView({
+          behavior: reducedMotion ? "auto" : "smooth",
+          block: "start",
+        });
+      });
+
+      // Surpresa final em ritmo deliberado
+      let finaleRunning = false;
+      $("#finalButton").addEventListener("click", async () => {
+        if (finaleRunning) return;
+        finaleRunning = true;
+        $("#finalButton").disabled = true;
+        document.body.classList.add("locked");
+        const finale = $("#finale");
+        finale.style.display = "grid";
+        finale.setAttribute("aria-hidden", "false");
+        finale.focus({ preventScroll: true });
+        await requestAnimationFrame(() =>
+          requestAnimationFrame(() => finale.classList.add("active")),
+        );
+        await wait(1700);
+        finale.classList.add("step-flowers");
+        await wait(1500);
+        $('[data-step="1"]').classList.add("show");
+        await wait(3000);
+        $('[data-step="2"]').classList.add("show");
+        await wait(3600);
+        $('[data-step="3"]').classList.add("show");
+        $(".heart").classList.add("show");
+      });
+    </script>
+  </body>
+</html>
